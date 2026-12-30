@@ -1,0 +1,14 @@
+#!/usr/bin/env python3
+"""Send ONE approved email draft. Approval-gated: this command is not on
+Remy's exec allowlist, so the gateway asks the owner on WhatsApp before it runs.
+
+  remy-mail-send <draft-id> --to ADDR
+
+--to must match the draft's recipient, so the approval prompt shows who it goes to.
+"""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+from remy_common import mail_send_main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(mail_send_main(sys.argv[1:]))

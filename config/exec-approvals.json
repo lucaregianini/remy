@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "defaults": { "security": "deny", "ask": "off", "askFallback": "deny", "autoAllowSkills": false },
+  "agents": {
+    "main": {
+      "security": "allowlist",
+      "ask": "off",
+      "askFallback": "deny",
+      "autoAllowSkills": false,
+      "allowlist": [
+        { "pattern": "/config/remy-tools/bin/remy-mail" },
+        { "pattern": "/config/remy-tools/bin/remy-mail-send" },
+        { "pattern": "/config/remy-tools/bin/remy-social" },
+        { "pattern": "/config/remy-tools/bin/remy-social-publish" },
+        { "pattern": "/config/remy-tools/bin/remy-gh" },
+        { "pattern": "/config/remy-tools/bin/remy-gh-pr" },
+        { "pattern": "/config/remy-tools/bin/remy-remind" },
+        { "pattern": "/config/remy-tools/bin/remy-design" }
+      ]
+    }
+  }
+}

@@ -1,0 +1,7 @@
+#!/usr/bin/env python3
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+from remy_common import design_main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(design_main(sys.argv[1:]))

@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Remy's mailbox tool (read + draft only; sending is remy-mail-send).
+
+Reads the mailbox over IMAP. By default it only shows mail that involves a company
+address, so the owner's personal mail stays out of Remy's view (MAIL_SCOPE in mail.env).
+Credentials live in /config/secrets/remy/mail.env (never printed).
+
+  remy-mail status
+  remy-mail list [--days 14] [--limit 25] [--unread]
+  remy-mail read <uid>
+  remy-mail draft --to ADDR --subject TEXT --body-file PATH [--reply-uid UID]
+  remy-mail drafts
+"""
+import sys, os
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.realpath(__file__)), "..", "lib"))
+from remy_common import mail_main  # noqa: E402
+
+if __name__ == "__main__":
+    sys.exit(mail_main(sys.argv[1:]))
