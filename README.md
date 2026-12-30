@@ -4,6 +4,8 @@
 
 **An AI employee for a small business that you talk to on WhatsApp.** Remy reads the inbox, drafts replies, prepares social posts and looks after reminders. Anything that leaves the company needs a yes first.
 
+The idea is based on and inspired by [Ted](https://foundable.com), Foundable's AI employee. Remy is my own version and isn't connected to Foundable.
+
 I built Remy for [Rewise](https://github.com/lucaregianini/rewise-showcase), my smart air conditioning product, where I do almost everything myself. This is a clean copy of the code with a made-up company in place of the real one. The chats in the pictures are examples.
 
 ## What Remy does
