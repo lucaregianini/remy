@@ -35,7 +35,7 @@ flowchart LR
 - **They must have seen it.** For emails and posts, the full text and every file name have to be shown before the yes.
 - **It has to be a real yes.** The whole message must be an approval, not a sentence that happens to contain "okay".
 - **No swapping.** Each email and post is sealed when it's created. If it's edited afterwards, it's refused.
-- **One yes, one send.** An approval can't be used twice for the same thing, and there are daily limits.
+- **One yes, one send.** An approval can't be used twice for the same thing, it runs out after a few hours, and there are daily limits.
 
 An early version accepted any short message containing "ok", so "okay, I'll talk to someone first" would have counted as a yes. That's now one of the tests.
 

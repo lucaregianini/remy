@@ -1176,7 +1176,8 @@ YES_WORDS = {"👍", "✅", "yes", "yeah", "yep", "yup", "ok", "okay", "sure", "
 YES_PHRASES = ("go ahead", "go for it", "do it", "ship it", "open it")
 FILLER = {"it", "that", "this", "them", "both", "all", "the", "one", "now", "please", "pls", "thanks", "thank", "you", "looks",
           "good", "great", "perfect", "nice", "go", "ahead", "for", "do", "ship", "open", "email", "emails", "draft", "story",
-          "stories", "reel", "pr", "remy", "alright", "is"}
+          "stories", "reel", "reels", "pr", "remy", "alright", "is", "stuff", "out", "next", "ones", "and", "insta", "instagram",
+          "facebook"}
 STOP_RE = re.compile(r"\b(don'?t|do not|no|nope|wait|hold|stop|cancel|change|actually)\b", re.I)
 
 
@@ -1192,7 +1193,8 @@ def is_yes(text):
 
 
 def _flat(text):
-    return " ".join(str(text).lower().split())
+    """Lower case, without chat formatting (bold, quotes, dashes) or line breaks, so only the wording is compared."""
+    return " ".join(re.sub(r"[*_~`>\"'“”‘’#•\-–—]", " ", str(text).lower()).split())
 
 
 def _strings(x):
@@ -1292,6 +1294,8 @@ def owner_ok(created_iso, must_contain, kind, window_h=6, ordered=0):
             continue
         if role != "user" or not shown_at or ts <= shown_at or ts - shown_at > window_h * 3600 * 1000:
             continue
+        if now().timestamp() * 1000 - ts > window_h * 3600 * 1000:
+            continue  # a yes runs out, so an old one can't release a forgotten draft
         meta = m.get("__openclaw") or {}
         if meta.get("senderId") != OWNER_ID or (meta.get("transport") or {}).get("channel") != "whatsapp":
             continue
@@ -1311,7 +1315,7 @@ def owner_ok(created_iso, must_contain, kind, window_h=6, ordered=0):
         used_f.write_text(json.dumps(sorted(used)[-500:]))
         return True, "ok"
     if not shown_at:
-        return False, f"The owner hasn't been shown this whole {kind} yet: send them all of it on WhatsApp in one message, then wait for their reply."
+        return False, f"The owner hasn't been shown this whole {kind} yet: send them all of it on WhatsApp in one message (every address, the subject, the full text or caption word for word, and every file name), then wait for their reply."
     return False, f"No OK from the owner yet for this {kind}. Ask them to reply 👍 or 'send it' on WhatsApp, then run this again."
 
 # ---------------------------------------------------------------- reminders

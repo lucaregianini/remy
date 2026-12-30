@@ -15,8 +15,12 @@ class YesTests(unittest.TestCase):
                   "looks good, send it", "do it", "approved"):
             self.assertTrue(rc.is_yes(t), t)
 
+        for t in ("good stuff. send it", "post the insta stories.", "post the next one", "next post it", "post reel",
+                  "perfect, send them all out"):  # how people really text
+            self.assertTrue(rc.is_yes(t), t)
+
     def test_not_a_yes(self):
-        for t in ("okay ill talk to claude", "ok I'll check later", "sure, but change the title", "send me the numbers first",
+        for t in ("okay ill talk to claude", "Ill post the last one myself", "ok I'll check later", "sure, but change the title", "send me the numbers first",
                   "yes?", "is it ok to send?", "don't send it", "do not post", "no", "looks good", "thanks", "nice",
                   "post office opens at nine", "send it tomorrow", "yesterday was ok", "👎", "ok 👎", "", "yes " * 60):
             self.assertFalse(rc.is_yes(t), t)
@@ -60,6 +64,15 @@ class ConversationTests(MailBase):
 
     def test_text_was_not_shown(self):
         self.talk(("remy", "Email to news@paper.example about the Pitch is ready"), ("owner", "send it")); self.assertSent(False)
+
+    def test_old_yes_runs_out(self):
+        self.talk(("remy", FULL), ("owner", "send it"))
+        real = rc.now
+        rc.now = lambda: real() + rc.dt.timedelta(hours=7)
+        try:
+            self.assertSent(False)
+        finally:
+            rc.now = real
 
     def test_someone_else_says_yes(self):
         self.talk(("remy", FULL), ("owner", "send it"), sender="+10000000009"); self.assertSent(False)
